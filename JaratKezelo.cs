@@ -7,6 +7,7 @@ namespace JaratKezeloProject
     internal class JaratKezelo
     {
         List<Jarat> jaratList = new List<Jarat>();
+        Jarat j;
 
         public List<Jarat> JaratList { get => jaratList; set => jaratList = value; }
 
@@ -28,14 +29,29 @@ namespace JaratKezeloProject
             jaratList.Add(j);
         }
 
-        public void Keses(string jaratszam)
+        public void Keses(string jaratszam, int perc)
         {
-
+            foreach (var item in jaratList)
+            {
+                if(item.JaratSzam == jaratszam)
+                {
+                    item.Keses += perc;
+                    return;
+                }
+            }
+            throw new ArgumentException("Nincs ilyen járat");
         }
 
         public DateTime MikorIndul (string jaratszam)
         {
-            return DateTime.Now;
+            foreach (var item in jaratList)
+            {
+                if(item.JaratSzam == jaratszam)
+                {
+                    return item.Indulas.AddMinutes(item.Keses);
+                }
+            }
+            throw new ArgumentException("Nincs ilyen járat");
         }
 
         public List<string> JaratokRepuloterrol (string repter)

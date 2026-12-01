@@ -33,5 +33,16 @@ namespace JaratKezeloProject.Tests
                 () => j.UjJarat("AA-12", "BUD", "Berlin", new DateTime(2026, 12, 8, 10, 30, 0)), 
                 Throws.TypeOf<InvalidOperationException>());
         }
+
+        [Test]
+        public void SikeresKeses()
+        {
+            j.UjJarat("AA-12", "BUD", "Dunakeszi", new DateTime(2026, 12, 8, 10, 30, 0));
+            j.Keses("AA-12", 15);
+            
+            Assert.That(
+            j.MikorIndul("AA-12"),
+            Is.EqualTo(new DateTime(2026, 12, 8, 10, 45, 0)));
+        }
     }
 }
