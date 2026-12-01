@@ -57,6 +57,14 @@ namespace JaratKezeloProject
         public List<string> JaratokRepuloterrol (string repter)
         {
             List <string> jaratok = new List<string>();
+
+            foreach (var item in jaratList)
+            {
+                if (item.HonnanRepter == repter)
+                {
+                    jaratok.Add(item.JaratSzam);
+                }
+            }
             return jaratok;
         }
     }
