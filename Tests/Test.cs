@@ -22,6 +22,12 @@ namespace JaratKezeloProject.Tests
             Assert.That(() => j.UjJarat("AA-12", "BUD", "Dunakeszi", new DateTime(2026, 12, 8, 10, 30, 0)),
                 Throws.Nothing
             );
+            Assert.That(j.JaratList.Count, Is.EqualTo(1));
+            Jarat jarat = j.JaratList[0];
+            Assert.That(jarat.JaratSzam, Is.EqualTo("AA-12"));
+            Assert.That(jarat.HonnanRepter, Is.EqualTo("BUD"));
+            Assert.That(jarat.HovaRepter, Is.EqualTo("Dunakeszi"));
+            Assert.That(jarat.Indulas, Is.EqualTo(new DateTime(2026, 12, 8, 10, 30, 0)));
         }
 
         [Test]
